@@ -15,18 +15,30 @@
     </style>
 </head>
 <body>
-<main>
-    <span class="pill">Spring Boot + Thymeleaf</span>
-    <h1 th:text="${pageTitle}">Java fortsättning</h1>
-    <p th:text="${message}">Välkommen!</p>
 
-    <h2>Exempel på innehåll</h2>
-    <ul>
-        <li th:each="topic : ${topics}" th:text="${topic}">Kursmoment</li>
-    </ul>
+    <main>
+        <span class="pill">Spring Boot + Thymeleaf</span>
 
-    <p>Det här är en HTML-vy som renderas på serversidan.</p>
-    <p>Öppna även <a href="/api/status">/api/status</a> för att se ett JSON-svar från REST-endpointen.</p>
-</main>
+        <h1 th:text="${pageTitle}">Pokedex</h1>
+        <p th:text="${message}">Welcome to my Pokedex!</p>
+
+        <h2>My Pokemon</h2>
+
+        <ul>
+            <li th:each="pokemon : ${pokemonList}">
+                <strong th:text="${pokemon.name}">Pokemon name</strong>
+                - ID: <span th:text="${pokemon.id}">1</span>
+                - Type: <span th:text="${pokemon.type}">Type</span>
+            </li>
+        </ul>
+
+        <p>This Pokedex is built with Java and Spring Boot.</p>
+
+        <p>
+            Open the <a href="/api/status">API status endpoint</a>
+            to see a JSON response.
+        </p>
+    </main>
+
 </body>
 </html>
