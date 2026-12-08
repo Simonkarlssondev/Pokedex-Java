@@ -13,6 +13,8 @@
         a { color: #087e8b; }
         .pill { display: inline-block; background: #e5f5f5; color: #075f69; padding: .3rem .7rem; border-radius: 99px; font-size: .85rem; }
     </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 <body>
 
@@ -25,12 +27,42 @@
         <h2>My Pokemon</h2>
 
         <ul>
-            <li th:each="pokemon : ${pokemonList}">
-                <strong th:text="${pokemon.name}">Pokemon name</strong>
-                - ID: <span th:text="${pokemon.id}">1</span>
-                - Type: <span th:text="${pokemon.type}">Type</span>
-            </li>
+            <div class="container py-4">
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                    <div class="col" th:each="pokemon : ${pokemonList}">
+                        <article class="card h-100 shadow-sm">
+                            <div class="card-body">
+
+                                <h2 class="card-title fs-5 text-nowrap"
+                                    th:text="${pokemon.name}">
+                                    Pokemon name
+                                </h2>
+
+                                <span class="badge text-bg-primary"
+                                      th:text="${pokemon.type}">
+                        Type
+                    </span>
+
+                                <p class="card-text mt-3">
+                                    ID:
+                                    <span th:text="${pokemon.id}">1</span>
+                                </p>
+
+                                <a class="btn btn-primary"
+                                   th:href="@{/pokemon/{id}(id=${pokemon.id})}">
+                                    View details
+                                </a>
+
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
         </ul>
+
 
         <p>This Pokedex is built with Java and Spring Boot.</p>
 
