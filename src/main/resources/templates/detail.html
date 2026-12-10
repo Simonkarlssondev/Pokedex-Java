@@ -33,6 +33,10 @@
             <a href="/" class="btn btn-secondary">
                 Back to Pokedex
             </a>
+            <a th:href="@{/pokemon/{id}/edit(id=${pokemon.id})}"
+               class="btn btn-primary">
+                Edit Pokemon
+            </a>
 
         </div>
     </div>
